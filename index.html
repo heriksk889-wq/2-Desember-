@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2 Desember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- TAHAP 1: GERBANG LOGIN -->
+  <section id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="login-emblem">02 . 12</div>
+      <h1 class="login-title">Sebuah Catatan Kecil</h1>
+      <p class="login-subtitle">Masukkan namamu dan kata sandi tanggal lahirmu untuk membuka halaman berikutnya.</p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="input-group">
+          <label for="visitor-name">Nama</label>
+          <input type="text" id="visitor-name" placeholder="Tulis namamu di sini..." required />
+        </div>
+
+        <div class="input-group">
+          <label for="visitor-password">Kata Sandi</label>
+          <input type="password" id="visitor-password" inputmode="numeric" maxlength="4" placeholder="4 digit tanggal & bulan" required />
+        </div>
+
+        <p id="login-error" class="error-text" aria-live="polite"></p>
+
+        <button type="submit" class="btn-primary">Buka Lembaran</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: BUKU KUNO 3 LEMBAR -->
+  <section id="book-screen" class="screen">
+    <div class="book-ambient-glow"></div>
+
+    <div id="book-wrapper" class="book-wrapper">
+      <div id="ancient-book" class="ancient-book" role="button" tabindex="0" aria-label="Buku Kuno">
+        
+        <!-- Sampul Belakang -->
+        <div class="book-back"></div>
+
+        <!-- Lembar 3 (Paling Bawah) -->
+        <div class="book-sheet" data-sheet="3">
+          <div class="sheet-face sheet-front parchment">
+            <div class="parchment-border">
+              <span class="page-numeral">III</span>
+              <h2 id="page-3-title" class="page-title"></h2>
+              <div id="page-3-body" class="page-body"></div>
+              <span class="page-hint">Ketuk halaman untuk menutup buku</span>
+            </div>
+          </div>
+          <div class="sheet-face sheet-back parchment-back"></div>
+        </div>
+
+        <!-- Lembar 2 (Tengah) -->
+        <div class="book-sheet" data-sheet="2">
+          <div class="sheet-face sheet-front parchment">
+            <div class="parchment-border">
+              <span class="page-numeral">II</span>
+              <h2 id="page-2-title" class="page-title"></h2>
+              <div id="page-2-body" class="page-body"></div>
+              <span class="page-hint">Ketuk halaman untuk lanjut</span>
+            </div>
+          </div>
+          <div class="sheet-face sheet-back parchment-back"></div>
+        </div>
+
+        <!-- Lembar 1 (Paling Atas) -->
+        <div class="book-sheet" data-sheet="1">
+          <div class="sheet-face sheet-front parchment">
+            <div class="parchment-border">
+              <span class="page-numeral">I</span>
+              <h2 id="page-1-title" class="page-title"></h2>
+              <div id="page-1-body" class="page-body"></div>
+              <span class="page-hint">Ketuk halaman untuk lanjut</span>
+            </div>
+          </div>
+          <div class="sheet-face sheet-back parchment-back"></div>
+        </div>
+
+        <!-- Sampul Depan Buku Kuno -->
+        <div id="book-cover" class="book-cover">
+          <div class="cover-front">
+            <div class="brass-corner top-left"></div>
+            <div class="brass-corner top-right"></div>
+            <div class="brass-corner bottom-left"></div>
+            <div class="brass-corner bottom-right"></div>
+            <div class="cover-inner-frame">
+              <div class="wax-seal">02</div>
+              <h2 id="book-cover-title" class="cover-title">Arsip Waktu</h2>
+              <p id="book-cover-recipient" class="cover-recipient"></p>
+              <div class="cover-divider"></div>
+              <span class="cover-prompt">Ketuk buku untuk membuka</span>
+            </div>
+          </div>
+          <div class="cover-inside"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP 3: ANIMASI GRAFIK & PESAN PENUTUP -->
+  <section id="graph-screen" class="screen">
+    <canvas id="math-canvas"></canvas>
+
+    <div id="ending-overlay" class="ending-overlay">
+      <div class="ending-card">
+        <p id="ending-message" class="ending-quote"></p>
+
+        <form id="wa-form" class="wa-form">
+          <label for="final-note" class="wa-label">Tuliskan pesan terakhir sebelum halaman ini berakhir</label>
+          <textarea id="final-note" rows="3" placeholder="Ketik pesanmu di sini..." required></textarea>
+          <p id="wa-error" class="error-text" aria-live="polite"></p>
+          <button type="submit" class="btn-wa">Kirim ke WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO LOKAL -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
